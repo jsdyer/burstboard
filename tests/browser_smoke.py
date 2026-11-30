@@ -2,6 +2,7 @@
 
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 import shutil
@@ -19,6 +20,11 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
+    config = json.loads((ROOT / "dist/config.json").read_text())
+    capture = json.loads((ROOT / "dist/data/catalogue.json").read_text())
+    source = config["default_source"]
+    measured_count = sum(e["source"] == source for e in capture["events"])
+    sample = capture["events"][0]["id"]
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as api:
@@ -36,21 +42,25 @@ def main():
                 base = f"http://127.0.0.1:{server.server_port}/{SLUG}/"
                 page.goto(base)
                 page.screenshot(path=str(screenshots / f"{width}.png"))
-                expect(page.locator("#status")).to_contain_text("113 distinct bursts")
-                page.locator("#next").click()
-                expect(page.locator("#status")).to_contain_text("21–40")
+                expect(page.locator("#status")).to_contain_text(
+                    f"{measured_count:,} distinct bursts"
+                )
+                chunk = config["page_size"]
+                if measured_count > chunk:
+                    page.locator("#next").click()
+                    expect(page.locator("#status")).to_contain_text(
+                        f"{chunk+1}–{min(measured_count,chunk*2)}"
+                    )
                 page.locator("#all").click()
                 expect(page.locator("#status")).to_contain_text("distinct bursts")
-                page.fill("#q", "FRB20181222A")
+                page.fill("#q", sample)
                 page.get_by_role("button", name="Search catalogue").click()
                 expect(page.locator("#matches tr")).to_have_count(1)
                 expect(page.locator("#matches a")).to_have_attribute(
-                    "href", "https://chime-frb.ca/catalogs/catalog2/FRB20181222A"
+                    "href", "https://chime-frb.ca/catalogs/catalog2/" + sample
                 )
-                page.goto(base + "results/frb20180916b/")
-                expect(page.get_by_role("heading", level=1)).to_contain_text(
-                    "FRB20180916B"
-                )
+                page.goto(base + "results/" + source.lower() + "/")
+                expect(page.get_by_role("heading", level=1)).to_contain_text(source)
                 expect(page.locator("main")).to_contain_text(
                     "Intervals between detections"
                 )
