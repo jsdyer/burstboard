@@ -4,24 +4,36 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '21 7 6 * *'
 permissions:
   contents: read
+concurrency:
+  group: burstboard-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       publish: ${{ steps.identity.outputs.publish }}
+      superseded: ${{ steps.save.outputs.superseded }}
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          persist-credentials: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Check CHIME catalogue
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/refresh.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
@@ -60,13 +72,31 @@ jobs:
           path: dist/
           include-hidden-files: true
           retention-days: 7
+      - name: Save verified catalogue check
+        id: save
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/data/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh validated CHIME catalogue check'
+            if ! git push origin HEAD:main; then
+              git fetch --quiet origin main
+              test "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD^)" || exit 1
+              gh workflow run pages.yml --ref main
+              echo 'superseded=true' >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - name: Package Pages site
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.identity.outputs.publish == 'true'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.identity.outputs.publish == 'true' && steps.save.outputs.superseded != 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true' && needs.build.outputs.superseded != 'true'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

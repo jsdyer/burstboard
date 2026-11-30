@@ -1,16 +1,41 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "burstboard",
+  "title": "Burst Board",
+  "description": "Find fast radio bursts in CHIME’s second catalogue and compare observed detection times for repeating sources.",
+  "category": "field-kit",
+  "tags": [
+    "astronomy",
+    "radio astronomy",
+    "CHIME",
+    "Canada"
+  ],
+  "icon": "moon-star",
+  "url": "/burstboard/",
+  "source": "https://github.com/jsdyer/burstboard",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "The CHIME/FRB Collaboration’s second catalogue records burst arrivals and repeating-source associations.",
+    "cadence": "Monthly",
+    "probes": [
+      {
+        "label": "Catalogue checked",
+        "url": "https://coolcode.ca/burstboard/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "bursts"
+          ],
+          "unit": "distinct bursts"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Repeating fast radio burst timelines"
   }
 }

@@ -1,0 +1,50 @@
+{
+  "search_title": "Fast radio burst detections and repeater timelines",
+  "directory_description": "Read dated timelines for selected repeating fast radio sources in CHIME/FRB Catalogue 2. Search the full catalogue to choose any other source.",
+  "default_source": "FRB20180916B",
+  "page_size": 20,
+  "featured": [
+    "FRB20180916B",
+    "FRB20220912A",
+    "FRB20201124A",
+    "FRB20190303A",
+    "FRB20180814A",
+    "FRB20190208A"
+  ],
+  "related": [
+    [
+      "Chirp Room",
+      "https://coolcode.ca/chirproom/"
+    ],
+    [
+      "Sky Archive",
+      "https://coolcode.ca/skyarchive/"
+    ],
+    [
+      "Planet Papers",
+      "https://coolcode.ca/planetpapers/"
+    ],
+    [
+      "Reading a repeating radio burst timeline",
+      "https://coolcode.ca/field-notes/chime-repeating-bursts/"
+    ]
+  ],
+  "sources": [
+    [
+      "CHIME/FRB Catalogue 2",
+      "https://chime-frb.ca/catalogs/catalog2"
+    ],
+    [
+      "Catalogue publication",
+      "https://arxiv.org/abs/2601.09399"
+    ],
+    [
+      "Data archive · DOI 10.11570/25.0066",
+      "https://doi.org/10.11570/25.0066"
+    ],
+    [
+      "CHIME data-use and citation guide",
+      "https://chime-frb.ca/about"
+    ]
+  ]
+}
