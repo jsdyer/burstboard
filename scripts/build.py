@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 from profiles import directory, homepage, make_pages, schema
 from search_metadata import add_search_metadata
+from spectrum_pages import spectrum_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 esc = lambda s: escape(str(s), quote=True)
@@ -21,6 +22,9 @@ def build(root=ROOT):
     base = "https://coolcode.ca" + tool["url"]
     web = root / "web"
     layout = (web / "index.html").read_text()
+    spectrum_file = web / "data/spectra.json"
+    spectra = json.loads(spectrum_file.read_text()) if spectrum_file.exists() else None
+    spectrum_home, examples = spectrum_pages(spectra, snapshot, config)
     pages = list(make_pages(snapshot, config))
     if len({p["slug"] for p in pages}) != len(pages) or not pages:
         raise ValueError("Profile identifiers must be unique")
@@ -58,7 +62,7 @@ def build(root=ROOT):
                 SCRIPT=(
                     '<script type="module" src="./app.mjs"></script>'
                     if not route
-                    else ""
+                    else '<script type="module" src="../spectra.mjs"></script>' if route == "spectra/" and spectra else ""
                 ),
             )
             for key, val in stamp.items():
@@ -88,6 +92,11 @@ def build(root=ROOT):
             directory(pages),
             "../",
         )
+        render("spectra/", "Fast radio burst spectra by frequency",
+               "Search fitted frequency bands for CHIME fast radio bursts. Choose a frequency in MHz to see which components contain it and where each spectrum peaks.",
+               spectrum_home, "../")
+        for p in examples:
+            render("spectra/" + p["slug"] + "/", p["title"], p["description"], p["html"], "../../")
         for p in pages:
             render(
                 "results/" + p["slug"] + "/",

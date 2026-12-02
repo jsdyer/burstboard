@@ -82,6 +82,7 @@ def homepage(s, c, pages):
 <div class="scroll"><table><thead><tr><th>Burst and CHIME plots</th><th>Earliest arrival at 400.195 MHz (UTC)</th><th>Components</th><th>Reported source exposure</th></tr></thead><tbody id="matches">{render_rows(recent)}</tbody></table></div>
 <div class="toolbar"><button id="prev" type="button" disabled>Previous</button><button id="next" type="button" disabled>Next</button></div>
 <p class="context">One row represents one named burst. Upper and lower transit values describe telescope exposure for the source position; overlapping exposure can recur across records. The gap between detections includes periods when CHIME was not observing. Searches stay in your browser.</p>
+<p><a href="spectra/">Find component spectra by frequency in MHz</a>.</p>
 <section><h2>Repeating-source profiles</h2>{links(pages,'results/')}</section>"""
 
 

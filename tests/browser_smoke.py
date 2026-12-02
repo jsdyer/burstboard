@@ -56,7 +56,7 @@ def main():
                 page.fill("#q", sample)
                 page.get_by_role("button", name="Search catalogue").click()
                 expect(page.locator("#matches tr")).to_have_count(1)
-                expect(page.locator("#matches a")).to_have_attribute(
+                expect(page.locator("#matches td:first-child a")).to_have_attribute(
                     "href", "https://chime-frb.ca/catalogs/catalog2/" + sample
                 )
                 page.goto(base + "results/" + source.lower() + "/")
@@ -67,6 +67,22 @@ def main():
                 assert page.evaluate(
                     "document.documentElement.scrollWidth <= window.innerWidth"
                 )
+                page.get_by_role("link", name="Component spectra", exact=True).click()
+                page.get_by_role("link", name="FRB20181222A").click()
+                expect(page.locator("main")).to_contain_text("includes 600 MHz (#3)")
+                page.get_by_role("link", name="Change the frequency for FRB20181222A").click()
+                expect(page.locator("#band-matches details[open]")).to_have_count(1)
+                expect(page.locator(".fit-match th")).to_have_text("#3")
+                expect(page.locator("#band-matches .band-row")).to_have_count(5)
+                page.locator("#band-freq").fill("750")
+                page.get_by_role("button", name="Find spectra").click()
+                expect(page.locator(".fit-match th")).to_have_text(["#0", "#1", "#2"])
+                page.locator("#band-share").click()
+                expect(page.locator("#band-freq")).to_have_value("750")
+                expect(page.locator(".fit-match")).to_have_count(3)
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.get_by_role("button", name="Clear search").click()
+                expect(page.locator("#band-status")).to_contain_text(f"{len(capture['events']):,}")
                 assert not errors, errors
                 page.close()
         finally:

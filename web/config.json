@@ -46,5 +46,15 @@
       "CHIME data-use and citation guide",
       "https://chime-frb.ca/about"
     ]
+  ],
+  "spectrum_examples": [
+    {
+      "burst": "FRB20181222A",
+      "mhz": 600
+    },
+    {
+      "burst": "FRB20200116B",
+      "mhz": 500
+    }
   ]
 }

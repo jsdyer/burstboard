@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build import build
 from refresh import extract
+from spectrum_data import extract_spectra
+from spectrum_pages import spectrum_pages, validate
 
 
 class PublicationTests(unittest.TestCase):
@@ -44,7 +46,7 @@ class PublicationTests(unittest.TestCase):
                     r'<script type="application/ld\+json">(.*?)</script>', home
                 ).group(1)
             )["@graph"]
-            self.assertEqual(len(urls), len(config["featured"]) + 2)
+            self.assertEqual(len(urls), len(config["featured"]) + len(config["spectrum_examples"]) + 3)
             self.assertEqual(len(data["events"]), data["counts"]["bursts"])
             self.assertEqual(
                 sum(e["components"] for e in data["events"]), data["counts"]["rows"]
@@ -53,7 +55,40 @@ class PublicationTests(unittest.TestCase):
                 "median gap", (out / "results/frb20180916b/index.html").read_text()
             )
             self.assertIn(data["published"], home)
+            spectrum = (out / "spectra/frb20181222a/index.html").read_text()
+            self.assertIn("includes 600 MHz (#3)", spectrum)
+            self.assertIn("q=FRB20181222A&amp;mhz=600", spectrum)
             self.assertTrue(all(item["@type"] != "Dataset" for item in graph))
+
+    def test_additional_worked_burst_and_legacy_snapshot(self):
+        config = json.loads((ROOT / "web/config.json").read_text())
+        cat = json.loads((ROOT / "web/data/catalogue.json").read_text())
+        spectra = json.loads((ROOT / "web/data/spectra.json").read_text())
+        config["spectrum_examples"].append({"burst":"FRB20201014B", "mhz":600})
+        page, examples = spectrum_pages(spectra, cat, config)
+        self.assertIn('href="frb20201014b/"', page)
+        self.assertTrue(any(p["count"] == 7 and p["slug"] == "frb20201014b" for p in examples))
+        older, examples = spectrum_pages(None, cat, config)
+        self.assertIn("predates", older)
+        self.assertEqual(examples, [])
+
+    def test_spectrum_replay_preserves_partial_bounds_and_validates_units_and_identity(self):
+        cat = {"version": "a", "published": "2026-01-01", "events": [{"id":"X", "components":2, "source":None}]}
+        meta = {"version":"a","published_at":"2026-01-01","columns":[{"key":k,"unit":"MHz"} for k in ("low_freq","peak_freq","high_freq")]}
+        header = "tns_name,sub_num,low_freq,peak_freq,high_freq\n"
+        rows = "X,1,,650,700\nX,0,500,600,650\n"
+        result = extract_spectra(meta, header + rows, cat)
+        validate(result, cat)
+        self.assertEqual(result["events"][0]["bands"], [[0,500,600,650],[1,None,650,700]])
+        with self.assertRaisesRegex(ValueError, "Component identities"):
+            extract_spectra(meta, header + rows.replace("X,1", "X,0"), cat)
+        with self.assertRaisesRegex(ValueError, "Unordered"):
+            extract_spectra(meta, header + rows.replace("500,600,650","500,700,650"), cat)
+        meta["columns"][0]["unit"] = "GHz"
+        with self.assertRaisesRegex(ValueError, "units"):
+            extract_spectra(meta, header + rows, cat)
+        with self.assertRaisesRegex(ValueError, "different release"):
+            validate(dict(result, version="old"), cat)
 
     def test_earliest_measured_component_and_partial_editions(self):
         meta = {

@@ -1,7 +1,7 @@
 {
   "id": "burstboard",
   "title": "Burst Board",
-  "description": "Find fast radio bursts in CHIME’s second catalogue and compare observed detection times for repeating sources.",
+  "description": "Search CHIME fast radio bursts by name or frequency, inspect fitted component spectra, and compare detection times for repeating sources.",
   "category": "field-kit",
   "tags": [
     "astronomy",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The CHIME/FRB Collaboration’s second catalogue records burst arrivals and repeating-source associations.",
+    "detail": "The CHIME/FRB Collaboration’s second catalogue records burst arrivals, repeating-source associations and fitted frequency bounds for individual components.",
     "cadence": "Monthly",
     "probes": [
       {

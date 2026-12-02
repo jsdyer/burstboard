@@ -45,10 +45,15 @@ async function main() {
       a.href =
         "https://chime-frb.ca/catalogs/catalog2/" + encodeURIComponent(e.id);
       td.append(a);
+      const componentCell = node("td");
+      const spectrumLink = node("a", String(e.components));
+      spectrumLink.href = "spectra/?" + new URLSearchParams({q:e.id});
+      spectrumLink.setAttribute("aria-label", e.components + " component spectra for " + e.id);
+      componentCell.append(spectrumLink);
       tr.append(
         td,
         node("td", e.utc || "Unreported"),
-        node("td", e.components),
+        componentCell,
       );
       const measurements = [];
       if (e.up !== null)

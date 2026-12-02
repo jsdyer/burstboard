@@ -10,6 +10,7 @@ from math import isfinite
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+from spectrum_data import extract_spectra
 
 ROOT = Path(__file__).resolve().parents[1]
 META = "https://chime-frb.ca/api/v1/catalogs/catalog2"
@@ -128,13 +129,12 @@ if __name__ == "__main__":
         raise ValueError("Unexpected catalogue download location")
     text = (args.csv.read_bytes() if args.csv else download(url)).decode("utf-8-sig")
     data = extract(meta, text)
+    spectra = extract_spectra(meta, text, data)
     target = ROOT / "web/data/catalogue.json"
-    temp = target.with_suffix(".tmp")
-    temp.write_text(
-        json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-        + "\n"
-    )
-    temp.replace(target)
+    for path, payload in [(target, data), (target.with_name("spectra.json"), spectra)]:
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+        temp.replace(path)
     if not args.metadata:
         status = target.with_name("status.json")
         today = (

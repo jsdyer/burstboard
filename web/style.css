@@ -257,3 +257,15 @@ details > p {
     overflow: hidden;
   }
 }
+#band-matches details {padding: .65rem 0; border-bottom: 1px solid var(--line);}
+#band-matches summary {font-weight: 650;}
+.fit-match {background: var(--panel);}
+.band-chart {max-width: 42rem;}
+.band-chart figcaption {margin-bottom: .65rem;}
+.band-row {display: grid; grid-template-columns: 2.2rem 1fr; align-items: center; gap: .4rem; margin: .45rem 0;}
+.band-row > div {position: relative; background: var(--panel); height: 1rem;}
+.band-row i, .band-row b {position: absolute; display: block; background: var(--accent);}
+.band-row i {height: .25rem; top: .375rem;}
+.band-row b {height: .75rem; width: .75rem; top: .125rem; border-radius: 50%; transform: translateX(-50%);}
+
+.band-row span {position: absolute; top: 0; height: 100%; border-left: 2px dashed var(--ink);}
