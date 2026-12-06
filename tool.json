@@ -1,13 +1,18 @@
 {
   "id": "burstboard",
   "title": "Burst Board",
-  "description": "Search CHIME fast radio bursts by name or frequency, inspect fitted component spectra, and compare detection times for repeating sources.",
+  "description": "Fast radio bursts are flashes of radio waves from space that typically last milliseconds. Follow one source through a Canadian telescope’s records and see how quickly it flashed again.",
   "category": "field-kit",
   "tags": [
     "astronomy",
     "radio astronomy",
     "CHIME",
-    "Canada"
+    "Canada",
+    "fast radio bursts",
+    "repeating sources",
+    "space",
+    "FRB",
+    "radio telescope"
   ],
   "icon": "moon-star",
   "url": "/burstboard/",

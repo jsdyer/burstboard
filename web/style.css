@@ -269,3 +269,34 @@ details > p {
 .band-row b {height: .75rem; width: .75rem; top: .125rem; border-radius: 50%; transform: translateX(-50%);}
 
 .band-row span {position: absolute; top: 0; height: 100%; border-left: 2px dashed var(--ink);}
+
+.trails {margin: 1rem 0;}
+.trails a {text-decoration:none;font-size:1.12rem;font-weight:700;}
+.trails a:hover,.trails a:focus-visible {border-color:var(--accent);background:#20354c;}
+.trails small {font-weight:400;font-size:.94rem;margin-top:.2rem;}
+#compare {margin-top:1rem;scroll-margin-top:.8rem;}
+.kicker {margin:0 0 .5rem;color:var(--accent);font-size:.84rem;font-weight:700;letter-spacing:.055em;text-transform:uppercase;}
+#strip {height:4.25rem;background:#0a1421;position:relative;margin:.8rem 2px .2rem;cursor:crosshair;border-bottom:1px solid var(--line);}
+#strip i {position:absolute;bottom:0;height:75%;width:2px;background:var(--accent);opacity:.7;transform:translateX(-50%);}
+#strip .selected {height:100%;width:4px;opacity:1;background:#ffd078;z-index:1;}
+#strip .selected::before {content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd078;left:50%;transform:translate(-50%,-40%);}
+.ends {display:flex;justify-content:space-between;gap:.5rem;}
+#pair-detail {display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;background:var(--background);padding:.95rem;border-radius:.4rem;gap:.6rem;margin-bottom:.9rem;}
+#pair-detail strong {display:block;font-size:clamp(1.14rem,3vw,1.8rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.duration {color:#ffd078;border-inline:1px solid var(--line);}
+#position {accent-color:#ffd078;width:100%;padding:0;min-height:2.6rem;cursor:pointer;margin:0;}
+.pairs button:hover:enabled {border-color:var(--accent);}
+.gloss {padding:.85rem;background:var(--panel);}
+.gloss summary {font-weight:650;color:var(--accent);}
+:where(summary,[tabindex]):focus-visible {outline:3px solid var(--accent);outline-offset:3px;}
+@media(max-width:680px) {
+  #pair-detail {grid-template-columns:1fr;text-align:left;}
+  #pair-detail > div {display:flex;align-items:baseline;justify-content:space-between;gap:.15rem .65rem;flex-wrap:wrap;}
+  #pair-detail small {flex-basis:100%;}
+  .duration {border-inline:0;border-block:1px solid var(--line);padding:.4rem 0;}
+  .pairs {display:grid;grid-template-columns:1fr 1fr;gap:.45rem;}
+  .pairs button {padding:.45rem .25rem;}
+  h1 {font-size:2.15rem;}
+  .trails {gap:.4rem;}
+  .trails a {padding:.6rem .8rem;}
+}

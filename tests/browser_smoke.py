@@ -35,7 +35,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         browser = api.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         try:
-            for width in (1280, 390):
+            for width in (1280, 390, 320):
                 page = browser.new_page(viewport={"width": width, "height": 844})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -51,7 +51,28 @@ def main():
                     expect(page.locator("#status")).to_contain_text(
                         f"{chunk+1}–{min(measured_count,chunk*2)}"
                     )
+                page.locator(".trails a").first.click()
+                expect(page.locator("#pair-controls")).to_be_visible()
+                first = page.inner_text("#pair-detail")
+                page.click("#longest")
+                share = page.locator("#share").get_attribute("href")
+                longest = page.inner_text("#pair-detail")
+                assert longest != first
+                page.click("#shortest")
+                assert page.inner_text("#pair-detail") == first
+                page.goto(base + share)
+                expect(page.locator("#pair-controls")).to_be_visible()
+                assert page.inner_text("#pair-detail") == longest
+                page.locator("#position").press("Home")
+                expect(page.locator("#earlier")).to_be_disabled()
+                page.locator("#position").press("ArrowRight")
+                expect(page.locator("#earlier")).to_be_enabled()
+                page.locator(".trails a").nth(1).click()
+                expect(page.locator("#pair-controls")).to_be_visible()
+                assert page.input_value("#from")==page.input_value("#through")!=""
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.locator("#all").click()
+                expect(page.locator("#pair-controls")).to_be_hidden()
                 expect(page.locator("#status")).to_contain_text("distinct bursts")
                 page.fill("#q", sample)
                 page.get_by_role("button", name="Search catalogue").click()

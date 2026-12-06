@@ -1,5 +1,5 @@
 {
-  "search_title": "Fast radio burst detections and repeater timelines",
+  "search_title": "How often do fast radio bursts repeat?",
   "directory_description": "Read dated timelines for selected repeating fast radio sources in CHIME/FRB Catalogue 2. Search the full catalogue to choose any other source.",
   "default_source": "FRB20180916B",
   "page_size": 20,
@@ -45,6 +45,10 @@
     [
       "CHIME data-use and citation guide",
       "https://chime-frb.ca/about"
+    ],
+    [
+      "What is a fast radio burst?",
+      "https://chime-frb.ca/"
     ]
   ],
   "spectrum_examples": [

@@ -60,7 +60,7 @@ def build(root=ROOT):
                 ISSUE=esc(tool["id"]),
                 REPO=esc(tool["source"]),
                 SCRIPT=(
-                    '<script type="module" src="./app.mjs"></script>'
+                    '<script type="module" src="./app.mjs?v=2"></script>'
                     if not route
                     else '<script type="module" src="../spectra.mjs"></script>' if route == "spectra/" and spectra else ""
                 ),

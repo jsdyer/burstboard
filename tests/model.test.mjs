@@ -36,3 +36,19 @@ test("frequency search compares unrounded inclusive component fits and preserves
   assert.equal(searchSpectra(bursts,{mhz:450,source:"unassigned"}).length,0);
   assert.equal(searchSpectra(bursts,{shape:"single",source:"unassigned"}).length,1);
 });
+
+import {arrivalPairs, elapsed} from "../web/model.mjs";
+test("pairs keep millisecond gaps, ignore untimed events and measure actual elapsed spacing",()=>{
+  const timed=[35,0,15].map((ms,i)=>({id:String(i),source:"X",utc:new Date(ms).toISOString()}));
+  const pair=arrivalPairs([...timed,{source:"X",utc:null}]);
+  assert.deepEqual(pair.gaps,[15,20]);
+  assert.deepEqual(pair.positions,[0,15/35,1]);
+  assert.deepEqual([pair.shortest,pair.longest,pair.median],[0,1,17.5]);
+  assert.equal(elapsed(15),"15 ms");
+  assert.equal(elapsed(36336),"36.336 seconds");
+  assert.equal(arrivalPairs(timed.slice(0,1)),null);
+  assert.equal(arrivalPairs([...timed,{...timed[0],source:"Y"}]),null);
+  const tie=arrivalPairs([timed[0],{...timed[0],id:"B"}]);
+  assert.deepEqual(tie.positions,[.5,.5]);
+  assert.equal(elapsed(tie.gaps[0]),"same recorded millisecond");
+});

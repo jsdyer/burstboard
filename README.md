@@ -3,10 +3,15 @@
 Search individual fast radio bursts and compare the repeating sources identified in the [second CHIME/FRB catalogue](https://chime-frb.ca/catalogs/catalog2). Query names, associations and UTC date ranges in the browser. Each detection links to the collaboration’s record, plots and data products.
 
 <!-- coolcode:guide -->
-The timeline opens the 113 distinct bursts associated with FRB20180916B. From a burst’s component count, open its fitted spectra. For FRB20181222A, a 600 MHz search selects component #3 alone. At 750 MHz, components #0, #1 and #2 match. The frequency search also works across the whole catalogue and for a chosen repeater.
+Start with two flashes just 15 milliseconds apart. Drag the slider to move through the recorded arrivals from the same source, or compare its shortest and longest gaps. CHIME can miss flashes while that part of the sky is out of view. Switch to the day with 11 detections or see how one burst splits into five parts at different radio frequencies. Open a burst name for the original telescope plots.
 <!-- /coolcode:guide -->
 
 ## Reading a detection
+
+The opening examples come from the current release. For the source with the most timed detections, the first link opens its closest pair. The second link finds the largest number of timed detections from one source on a single UTC day. The third uses the first worked spectrum in the configuration. Recheck the examples in this guide after a new release.
+
+Try [two arrivals 15 milliseconds apart](https://coolcode.ca/burstboard/?source=FRB20220912A&pair=FRB20221116F#compare) or [11 arrivals on December 3, 2022](https://coolcode.ca/burstboard/?source=FRB20220912A&from=2022-12-03&through=2022-12-03#compare). Tick spacing represents elapsed time. The slider advances by one pair, including close arrivals that overlap on screen. The endpoints are consecutive *matching* timed bursts in one source association. A name filter can omit intervening events. Times use the millisecond precision retained in this capture. Opening “Link to this view” includes the applied source, query, dates and first burst of the pair in the URL. Editing filters alone stays local.
+
 
 The edition released January 14, 2026 contains 5,045 component rows, 4,539 distinct named bursts and 83 repeating sources. CoolCode groups components sharing a burst identity, checks association consistency, and uses the earliest measured component arrival at 400.195 MHz (MJD converted to UTC). A burst lacking a measurement remains searchable by name. The median gap uses consecutive measured detections within one source and the selected date interval. Distinct detections can be separated by observing gaps. Upper/lower transit exposure is retained in hours with the collaboration’s exposure notes, and is never summed across bursts. Missing values and zero exposure are distinct.
 
