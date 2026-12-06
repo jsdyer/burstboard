@@ -236,6 +236,7 @@ async function main() {
     drawTable();
   });
   apply(url.get("pair"));
+  for(const control of $("search").elements)control.disabled=false;
   if(location.hash==="#compare")$("compare").scrollIntoView();
   if(location.hash==="#filters")$("filters").scrollIntoView();
 }

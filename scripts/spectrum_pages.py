@@ -88,13 +88,13 @@ def spectrum_pages(spectra, catalogue, config):
 <p>Imagine moving a radio dial across a single flash. Different parts can stand out at different settings. Here a “component” means one part of a flash and a “spectrum” shows how its strength varies with frequency. The catalogue gives fitted ranges in megahertz (MHz).</p>
 <p>Try a worked burst below, then change the frequency to see which coloured ranges include it. Clear the name to search across all bursts.</p>
 <div class="cards">{cards}</div>
-<form id="band-search" data-version="{esc(spectra["version"])}"><label>Burst or repeater name<input type="search" id="band-q" placeholder="e.g. FRB20181222A"></label>
-<label>Frequency in MHz<input id="band-freq" type="number" step="any" min="0" placeholder="e.g. 600"></label>
-<label>Source<select id="band-source"><option value="">All sources</option><option value="unassigned">No repeater association</option></select></label>
-<label>Burst structure<select id="band-shape"><option value="">Any component count</option><option value="multiple">Multiple components</option><option value="single">One component</option></select></label>
-<button type="submit">Find spectra</button><button id="band-clear" type="button">Clear search</button></form>
+<form id="band-search" data-version="{esc(spectra["version"])}"><label>Burst or repeater name<input disabled type="search" id="band-q" placeholder="e.g. FRB20181222A"></label>
+<label>Frequency in MHz<input disabled id="band-freq" type="number" step="any" min="0" placeholder="e.g. 600"></label>
+<label>Source<select disabled id="band-source"><option value="">All sources</option><option value="unassigned">No repeater association</option></select></label>
+<label>Burst structure<select disabled id="band-shape"><option value="">Any component count</option><option value="multiple">Multiple components</option><option value="single">One component</option></select></label>
+<button disabled type="submit">Find spectra</button><button disabled id="band-clear" type="button">Clear search</button></form>
 <p id="band-status" role="status">Loading the frequency search…</p><div id="band-matches"></div>
-<div class="toolbar"><button id="band-prev" type="button" disabled>Previous</button><button id="band-next" type="button" disabled>Next</button><a id="band-share" href="./">Link to this search</a></div>
+<div class="toolbar"><button id="band-prev" disabled type="button" disabled>Previous</button><button id="band-next" disabled type="button" disabled>Next</button><a id="band-share" href="./">Link to this search</a></div>
 
 <section><h2>How many fitted bands contain a frequency?</h2><div class="scroll"><table><caption>Full catalogue · one burst may contain multiple components</caption><thead><tr><th scope="col">Frequency</th><th scope="col">Distinct bursts</th><th scope="col">Component bands</th></tr></thead><tbody>{"".join(stats)}</tbody></table></div>
 <p>{METHOD}</p><p>Selected bands describe the catalogue fits. CHIME’s sensitivity, its observing band and missing fits affect these counts. Open a burst’s CHIME record for the measured waterfall plot and fit notes.</p></section>'''

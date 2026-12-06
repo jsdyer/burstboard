@@ -141,5 +141,6 @@ async function start() {
   get("band-prev").onclick = () => {page--; paint();};
   get("band-next").onclick = () => {page++; paint();};
   apply();
+  for(const control of get("band-search").elements)control.disabled=false;
 }
-start().catch(() => {get("band-status").textContent = "The frequency data could not load. The worked spectra below open as published pages.";});
+start().catch(() => {get("band-status").textContent = "The frequency data could not load. The worked spectra above open as published pages.";});

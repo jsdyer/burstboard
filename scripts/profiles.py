@@ -126,11 +126,11 @@ def homepage(s, c, pages):
 </section>
 <section id="filters"><h2>Choose what to explore</h2>
 <p>Pick a repeater to compare its arrivals. To look up an individual burst by name, select “All catalogue bursts” first. A source can have many different burst names. In a burst name such as FRB20221116F, the digits give the UTC date (16 November 2022) and the letter distinguishes bursts on that date. Use the timestamps to establish the order.</p>
-<form id="search"><label>Source<select id="source"><option>{esc(initial['name'])}</option></select></label>
-<label>Burst or source name<input type="search" id="q" placeholder="e.g. FRB20181222A"></label>
-<label>From (UTC)<input type="date" id="from"></label><label>Through (UTC)<input type="date" id="through"></label>
-<button type="submit">Search catalogue</button><button type="button" id="all">Show all bursts</button></form>
-<p id="status" role="status">{initial['count']} recorded detections of {esc(initial['name'])}.</p><button type="button" id="broaden" hidden>Search all sources with these filters</button><p><a id="back-up" href="#compare">See the time between these bursts ↑</a></p>
+<form id="search"><label>Source<select disabled id="source"><option>{esc(initial['name'])}</option></select></label>
+<label>Burst or source name<input disabled type="search" id="q" placeholder="e.g. FRB20181222A"></label>
+<label>From (UTC)<input disabled type="date" id="from"></label><label>Through (UTC)<input disabled type="date" id="through"></label>
+<button disabled type="submit">Search catalogue</button><button disabled type="button" id="all">Show all bursts</button></form>
+<p id="status" role="status">Loading the catalogue for interactive searches…</p><button type="button" id="broaden" hidden>Search all sources with these filters</button><p><a id="back-up" href="#compare">See the time between these bursts ↑</a></p>
 <div id="timeline"></div></section>
 <section id="records"><h2>Read one row as one flash</h2>
 <p>Open a burst name for CHIME’s original plots. Select the number of parts to see their radio frequencies. A flash can have several peaks that astronomers measure separately. These parts are called components.</p>

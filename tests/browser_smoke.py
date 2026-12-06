@@ -91,7 +91,18 @@ def main():
                 page.get_by_role("link", name="Component spectra", exact=True).click()
                 page.get_by_role("link", name="FRB20181222A").click()
                 expect(page.locator("main")).to_contain_text("includes 600 MHz (#3)")
+                # A slow catalogue download must not overwrite a visitor's first search.
+                page.add_init_script("""const original = window.fetch;
+                    window.fetch = async (...args) => {
+                        if (location.search.includes("mhz=600") && String(args[0]).endsWith("spectra.json"))
+                            await new Promise(resolve => window.resumeData = resolve);
+                        return original(...args);
+                    };""")
                 page.get_by_role("link", name="Change the frequency for FRB20181222A").click()
+                page.wait_for_function("typeof window.resumeData === 'function'")
+                expect(page.locator("#band-freq")).to_be_disabled()
+                page.evaluate("window.resumeData()")
+                expect(page.locator("#band-freq")).to_be_enabled()
                 expect(page.locator("#band-matches details[open]")).to_have_count(1)
                 expect(page.locator(".fit-match th")).to_have_text("#3")
                 expect(page.locator("#band-matches .band-row")).to_have_count(5)
